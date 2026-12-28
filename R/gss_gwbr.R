@@ -596,6 +596,7 @@ gss_gwbr <- function(yvar, xvar, lat, long, data, method=c("fixed_g", "fixed_bsq
           b=t(xr[1:ncol(x)])
 
           phi[i]=xr[ncol(xr)]
+          w[1]=1
           s[i]=((sqrt(z)*as.matrix(x1))%*%solve(t(x1)%*%as.matrix(x1*w*z))%*%t(x1*w*sqrt(z)))[1,1]
 
           s_[i,]=((sqrt(z)*as.matrix(x1))%*%solve(t(x1)%*%as.matrix(x1*w*z))%*%t(x1*w*sqrt(z)))[1,]
@@ -818,6 +819,8 @@ gss_gwbr <- function(yvar, xvar, lat, long, data, method=c("fixed_g", "fixed_bsq
             betai=t(parami[1:length(parami)-1])
             phii=parami[length(parami)]
             etaini=as.matrix(x)%*%t(betai)
+            mu=linkf(etaini)[,1]
+            gmu=linkf(etaini)[,2]
             it=it+1
           }
         }
@@ -828,6 +831,7 @@ gss_gwbr <- function(yvar, xvar, lat, long, data, method=c("fixed_g", "fixed_bsq
 
         yhat[i]=x[i,]%*%t(b)
       }
+      yhat = mu
       cv=t(y-yhat)%*%(y-yhat)
       v1=NULL
 
@@ -1258,6 +1262,7 @@ gss_gwbr <- function(yvar, xvar, lat, long, data, method=c("fixed_g", "fixed_bsq
           }
           w[jj,2]=dist[jj,2]
         }
+        # O ERRO PODE SER AQUI
         position=w[which(w[,1]>0),2]
         w=c(0,w[position,1])
         x1=rbind(x1,x[position,])
@@ -1379,7 +1384,7 @@ gss_gwbr <- function(yvar, xvar, lat, long, data, method=c("fixed_g", "fixed_bsq
             }
             w[jj,2]=dist[jj,2]
           }
-
+        # ALTERAR AQUI, POSITION E POSITION 2 NAO ESTAO BATENDO
           position=w[which(w[,1]>0),2]
           position2=c(i,position)
           w=c(0,w[position,1])
